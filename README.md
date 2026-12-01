@@ -11,7 +11,7 @@
 ---
 
 <div align="center">
-  <img src="./images/DiVenn2.1_Flowchart_202604.png" alt="DiVenn 2 Flow chart" width="600px"/>
+  <img src="./images/DiVenn2_Flowchart_202607.jpg" alt="DiVenn 2 Flow chart" width="600px"/>
   <p><em>DiVenn 2 Flow chart</em></p>
 </div>
 
@@ -116,7 +116,7 @@ An annotated `.h5ad` (H5 AnnData) file of single-cell data is accepted as the in
 4. Click the `H5AD` button to go to a separate page.
 
 <div align="left">
-  <img src="./images/scRNAseq_loadData_202604.jpg" alt="scRNA data input" width="100%"/>
+  <img src="./images/scRNAseq_loadData_202607.jpg" alt="scRNA data input" width="100%"/>
   <p><em>Figure 4: Interface of scRNAseq data input</em></p>
 </div>
 
@@ -190,7 +190,7 @@ Similarly, within the Gene detail window for each group, a directional pattern p
 Access detailed gene information by right-clicking nodes and selecting `Gene detail` (See Figure 11).
 
 <div align="left">
-  <img src="./images/geneInfo.PNG" alt="Gene Info"  width="100%"/>
+  <img src="./images/geneInfo.jpg" alt="Gene Info"  width="100%"/>
   <p><em>Figure 11: Gene Info</em></p>
 </div>
 
@@ -219,19 +219,19 @@ By default, the bar chart shows up to 20 significant terms. The GO terms to show
 
 The tree map summarizes the GO terms based on the GO hierarchy when more than 10 terms are selected.
 <div align="left">
-  <img src="./images/GO_tree map_202604.jpg" alt="GO tree map" width="100%"/>
+  <img src="./images/GO_treemap_202604.jpg" alt="GO tree map" width="100%"/>
   <p><em>Figure 14: GO tree map</em></p>
 </div>
 
 The enrichment results are sent to Google's Gemma 4 model for interpretation. Users can add experimental background to help improve the interpretation.
 <div align="left">
-  <img src="./images/GO_AI_202604.jpg" alt="GO AI interpretation" width="100%"/>
+  <img src="./images/GO_AI_202606.jpg" alt="GO AI interpretation" width="100%"/>
   <p><em>Figure 15: GO AI interpretation</em></p>
 </div>
 
 Users can select GO terms and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key.
 <div align="left">
-  <img src="./images/GO_table_202604.jpg" alt="GO result table" width="100%"/>
+  <img src="./images/GO_table_202607.jpg" alt="GO result table" width="100%"/>
   <p><em>Figure 16: GO result table</em></p>
 </div>
 
@@ -245,19 +245,19 @@ Similar to GO enrichment, users can perform KEGG pathway analysis by selecting t
 
 The tree map summarizes KEGG pathways based on the KEGG BRITE database when more than 10 pathways are selected.
 <div align="left">
-  <img src="./images/KEGG_tree map_202604.jpg" alt="KEGG tree map" width="100%"/>
+  <img src="./images/KEGG_treemap_202604.jpg" alt="KEGG tree map" width="100%"/>
   <p><em>Figure 18: KEGG tree map</em></p>
 </div>
 
 The enrichment results are sent to Google's Gemma model for interpretation. Users can add experimental background to help improve the interpretation.
 <div align="left">
-  <img src="./images/KEGG_AI_202604.jpg" alt="KEGG AI interpretation" width="100%"/>
+  <img src="./images/KEGG_AI_202606.jpg" alt="KEGG AI interpretation" width="100%"/>
   <p><em>Figure 19: KEGG AI interpretation</em></p>
 </div>
 
 Users can select KEGG pathways and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key.
 <div align="left">
-  <img src="./images/KEGG_table_202604.jpg" alt="KEGG result table" width="100%"/>
+  <img src="./images/KEGG_table_202607.jpg" alt="KEGG result table" width="100%"/>
   <p><em>Figure 20: KEGG result table</em></p>
 </div>
 
@@ -276,7 +276,7 @@ When the input `.h5ad` file of scRNAseq data contains UMAP and t-SNE coordinates
 Users can color the cells by annotations in the file and search for genes to generate feature plots. Cell groups can be hidden by deselecting them from the annotation list.
 
 <div align="left">
-  <img src="./images/featurePlot_202604.jpg" alt="Feature plot" width="100%"/>
+  <img src="./images/featurePlot_202606.jpg" alt="Feature plot" width="100%"/>
   <p><em>Figure 21: Feature plot</em></p>
 </div>
 
