@@ -167,7 +167,7 @@ If there are replicates in the dataset, users can choose to perform pseudobulk D
 </div>
 
 #### Directional Pattern Plot
-DiVenn 2 contains a directional pattern plot to help users find groups with interesting regulatory patterns. A button in GUI opens up a window with a pattern plot showing all unique and overlapping groups with numbers of up-, down-regulated genes and discordant genes. When the group consists of multiple overlapping expreiments, the number of discordant patterns grow exponentially. Each group in the plot can be expanded to show the breakdown of gene counts across all pattern combinations. Buttons in each row can be clicked to highlight the group on DiVenn graph (Locate) and open the group details with genes selected (Details), respectively.
+DiVenn 2 contains a directional pattern plot to help users find groups with interesting regulatory patterns. A button in the GUI opens up a window with a pattern plot showing all unique and overlapping groups with numbers of up-, down-regulated genes and discordant genes. When the group consists of multiple overlapping expreiments, the number of discordant patterns grow exponentially. Each group in the plot can be expanded to show the breakdown of gene counts across all pattern combinations. Buttons in each row can be clicked to highlight the group on DiVenn graph (Locate) and open the group details with genes selected (Details), respectively.
 
 Similarly, within the Gene detail window for each group, a directional pattern plot is shown with the distribution of DEGs across all possible regulatory patterns within the group. This can help users to select genes with specific regulatory patterns for further analysis, such as GO enrichment analysis and module score calculation.
 
@@ -199,7 +199,7 @@ Access detailed gene information by right-clicking nodes and select `Gene detail
 ### Enrichment Analysis
 
 #### KEGG pathway and GO terms
-If users need to check the KEGG pathway or GO terms of a group of genes (for example, regulated genes in group Z versus group D in cell type D), they can choose the `Gene group detail` option after right clicking the node (See figure 12).
+If users need to check the KEGG pathway or GO terms of a group of genes (for example, regulated genes in group Z versus group D in cell type D, figure 12), they can choose the `Gene group detail` option after right clicking the node in the force-directed graph xor clicking the `Group details` button in the group preview inspector in the bottom-left corner.
 
 <div align="left">
   <img src="./images/scRNAseq_geneDetails.PNG" alt="Gene Pathway" width="100%"/>
@@ -207,8 +207,9 @@ If users need to check the KEGG pathway or GO terms of a group of genes (for exa
 </div>
 
 #### GO Enrichment
-To perform GO enrichment for this set of genes, users need to click `GO enrichment` tab. It uses `clusterProfiler` R package to perform GO enrichment.
-User also can switch different GO enrichment results namely Biological Process (BP), Molecular Function (MF), and Cellular Component (CC). In the tab of each GO category, bar chart (figure 13), tree map plot (figure 14), AI interpretation (figure 15) and result table (figure 16) can be viewed.
+To perform GO enrichment of genes of interest in the group, whether all genes or a subset of genes with certain patterns, users can choose the `Gene Ontology (GO)` option and click `Run Enrichment` button. It uses `clusterProfiler` R package to perform GO enrichment.
+
+User also can switch different GO enrichment results, namely Biological Process (BP), Molecular Function (MF), and Cellular Component (CC). In the tab of each GO category, bar chart (figure 13), tree map plot (figure 14), AI interpretation (figure 15) and result table (figure 16) can be viewed.
 
 By default, bar chart shows up to 20 significant terms. The GO terms to show can be adjusted from the result table.
 <div align="left">
@@ -235,7 +236,7 @@ Users can select GO terms and update all the above visualization and AI interpre
 </div>
 
 #### KEGG Enrichment
-Similar to GO enrichment, user can perform KEGG pathway analysis by selecting the `KEGG pathway enrichment` and generate the same visualization, AI interpretation, and result table.
+Similar to GO enrichment, user can perform KEGG pathway analysis by selecting the `KEGG Pathway` option and generate the same visualization, AI interpretation, and result table.
 
 <div align="left">
   <img src="./images/KEGG_bar_202604.jpg" alt="KEGG Barplot"  width="100%"/>
@@ -260,6 +261,13 @@ Users can select KEGG pathways and update all the above visualization and AI int
   <p><em>Figure 20: KEGG result table</em></p>
 </div>
 
+#### GOSlim Enrichment
+To help with the redundancy of GO terms, GOSlim subsets from PANTHER v19 is also provided. Users can perform GOSlim enrichment analysis by selecting the `GOSlim` option. It generates the same visualization, AI interpretation, and result table as GO enrichment.
+
+#### g:Profiler Enrichment
+A few other databases for enrichment analysis from g:Profiler are also provided, including Reactome pathway, WikiPathways, and Human Phenotype Ontology (HPO), etc. The availabilities of these databases depend on the species and the analysis is performed through g:Profiler with default parameters except using FDR correction. Users can select the desired database and generate the same visualization, AI interpretation, and result table.
+
+
 ---
 
 ### scRNAseq analysis and visualization
@@ -272,10 +280,10 @@ Users can color the cells by annotations in the file and search for genes to get
   <p><em>Figure 21: Feature plot</em></p>
 </div>
 
-From the `Gene group detail` window, users can also navigate the UMAP/t-SNE page by clicking the `UMAP/t-SNE` button. The `addModuleScore` algorithm from the Seurat package will be used to calculate the module score for this gene group (overlapping between multiple comparisons or unique to a comparison) and use the score to color the dimension reduction plot.
+From the `Gene group detail` window, users can also navigate the UMAP/t-SNE page by clicking the `UMAP/t-SNE` button. The `addModuleScore` algorithm from the Seurat package is implemented to calculate the module score for this gene group (overlapping between multiple comparisons or unique to a comparison) and use the score to color the dimension reduction plot. Users can also deselect genes from the initial list to recalculate module score. Clicking on the genes in the list will also render the feature plot for the selected gene.
 
 <div align="left">
-  <img src="./images/moduleScorePlot_202604.jpg" alt="Module score plot" width="100%"/>
+  <img src="./images/moduleScorePlot_202612.jpeg" alt="Module score plot" width="100%"/>
   <p><em>Figure 22: UMAP plot colored by module score</em></p>
 </div>
 
@@ -291,6 +299,10 @@ You can export:
 - Gene/group details reports
 - Feature plot and module score plot on UMAP or t-SNE
 
+For scRNAseq data analysis, users can save calculated module scores. The SAVE section in the GUI on the graph page allows users to download the input H5AD file with calculated DEGs (in `/uns`) and module scores (in `/obs`). Other results such as the enrichment result table, AI interpretation, etc. can also be added for download as a zipped file in the GUI for both analysis modes.
+
+#### Save and restore Session
+Besides saving analysis results, users can also save the current session with the DiVenn graph layout and aesthetics customization as a file. The session can be restored later to resume the previous analysis from the front page.
 ---
 
 ### Citation
