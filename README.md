@@ -302,7 +302,9 @@ You can export:
 For scRNAseq data analysis, users can save calculated module scores. The SAVE section in the GUI on the graph page allows users to download the input H5AD file with calculated DEGs (in `/uns`) and module scores (in `/obs`). Other results such as the enrichment result table, AI interpretation, etc. can also be added for download as a zipped file in the GUI for both analysis modes.
 
 #### Save and restore Session
+
 Besides saving analysis results, users can also save the current session with the DiVenn graph layout and aesthetics customization as a file. The session can be restored later to resume the previous analysis from the front page.
+
 ---
 
 ### Citation
