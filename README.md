@@ -1,6 +1,6 @@
 ## **DiVenn 2**
 
-**An Interactive and integrated web-based visualization and enrichment tool for comparing gene lists for bulk and single-cell RNA-seq data**
+**An interactive and integrated web-based visualization and enrichment tool for comparing gene lists from bulk and single-cell RNA-seq data**
 
 🔗 **Launch DiVenn 2**: https://divenn.tch.harvard.edu/v2
 
@@ -56,8 +56,8 @@ Building on that foundation, **DiVenn 2** is a major upgrade to the original ver
 -   Supports both **bulk** and **scRNA-seq** inputs.
 -   Interactive **force-directed network graphs** for dynamic visualization.
 -   Integrated **GO/KEGG pathway enrichment analysis** via the `clusterProfiler` R package.
--   High-resolution plot and interactive interactive exports.
--   Support **27 species**, including lesser-studied organisms. 
+-   Interactive plots with high-resolution exports.
+-   Supports **27 species**, including lesser-studied organisms. 
 -   Accepts multiple gene ID types: **NCBI/Entrez, Ensembl, UniProt, Gene Symbol and Plant-specific ID types**.
 -   Built-in scripts and Docker pipelines for scRNA-seq data preprocessing.
 
@@ -68,7 +68,7 @@ DiVenn 2 is freely available at <https://divenn.tch.harvard.edu/v2>.
 ### Input & Data Preparation
 
 #### Classic Analysis
-DiVenn 2 accepts two input format for classic analysis: 
+DiVenn 2 accepts two input formats for classic analysis: 
 
 - **Two-column tab-delimited files**: 
   - First column: Gene IDs
@@ -83,7 +83,7 @@ on their own cut-off value of fold change. Additional columns can be added to in
 
 ##### Interface Instructions
 1. Select the `Classic Analysis` tab on the DiVenn homepage.  
-2. Choose your species (requited for pathway/GO enrichment).
+2. Choose your species (required for pathway/GO enrichment).
 3. Select input ID type and number of experiments (up to 15).
 4. Upload files for each experiment.
 5. Click `Submit` to visualize.
@@ -97,11 +97,11 @@ on their own cut-off value of fold change. Additional columns can be added to in
 
 An annotated `.h5ad` (H5 AnnData) file of single-cell data is accepted as the input. If users have a `.rds` file from the Seurat pipeline, we provide a Docker pipeline to preprocess and convert the data. DiVenn can perform differentially expressed gene analysis at the single-cell level using default methods in Seurat and Scanpy, as well as pseudobulk DEG analysis (e.g., via PyDESeq2). Users can use the Docker pipeline described below to adjust parameters and choose their preferred DEG mode.
 
-**Note**: Only Chrome and FireFox are supported for processing `.h5ad` files in the browser. Due to techinical limitations, Chrome can only work with files smaller than 2GB. If you encounter problems with large files (for example larger than 5GB), please consider using our Docker pipeline for preprocessing.
+**Note**: Only Chrome and Firefox are supported for processing `.h5ad` files in the browser. If you encounter problems with large files (for example, larger than 5GB), please consider using our Docker pipeline for preprocessing.
 
 ##### Docker Pipeline
-- Accept `.rds` (Seurat) or `.h5ad` (Scanpy) files.
-- Performs DEG analysis ((supporting both standard single-cell tests and pseudobulk modeling) and generates a `.h5ad` file with computed DEGs.
+- Accepts `.rds` (Seurat) or `.h5ad` (Scanpy) files.
+- Performs DEG analysis (supporting both standard single-cell tests and pseudobulk modeling) and generates a `.h5ad` file with computed DEGs.
 - [Docker workflow details](./scRNAseq_preprocessing/docker)
 
 <div align="left">
@@ -113,7 +113,7 @@ An annotated `.h5ad` (H5 AnnData) file of single-cell data is accepted as the in
 1. Select the `scRNAseq Analysis` tab.
 2. Choose your species.
 3. Choose the ID type.
-4. Click the `H5AD` button to a separate page.
+4. Click the `H5AD` button to go to a separate page.
 
 <div align="left">
   <img src="./images/scRNAseq_loadData_202604.jpg" alt="scRNA data input" width="100%"/>
@@ -127,7 +127,7 @@ In the new page, users can load a `.h5ad` file. DiVenn will detect whether the f
   <p><em>Figure 5: Interface to select precomputed DEG lists from scRNAseq data</em></p>
 </div>
 
-If no DEG results are found, users can select annotations from the file to calculate DEGs on the fly. Users should first choose the annotation of comparison conditions (e.g. disease and control) and then the cell subsets to compare in (e.g. cell types). The selected annotations will be used in the next step to select the comprisons. For example, condition 1 vs condition 2 in selected cell subsets, respectively. Multiple selection is supported with pressing the Shift key. More pairs of conditions can be added by clicking `Add Condition`. After clicking `Calcualte DEG`, the significant DEG lists will be shown similar to the precomputed results.
+If no DEG results are found, users can select annotations from the file to calculate DEGs on the fly. Users should first choose the annotation of comparison conditions (e.g., disease and control) and then the cell subsets to compare in (e.g., cell types). The selected annotations will be used in the next step to select the comparisons, for example, condition 1 vs. condition 2 in selected cell subsets, respectively. Multiple selection is supported by pressing the Shift key. More pairs of conditions can be added by clicking `Add Condition`. After clicking `Calculate DEG`, the significant DEG lists will be shown similarly to the precomputed results.
 
 <div align="left">
   <img src="./images/scRNAseq_select_conditions_202604.jpg" alt="scRNA comparison selection" width="100%"/>
@@ -145,7 +145,7 @@ If there are replicates in the dataset, users can choose to perform pseudobulk D
 
 ##### Notes
 - Use your own comparison names (e.g. `WT_vs_KO`), but **do not start names with a number**
-- You can choose from gene ID types from Ensembl, Uniprot, gene symbol, NCBI/Entrez and plant specific IDs from Phytozome database
+- You can choose from gene ID types including Ensembl, UniProt, gene symbol, NCBI/Entrez, and plant-specific IDs from the Phytozome database
 - You can upload up to 15 experiment data sets for comparison 
 - Choose between 27 supported species from a drop-down menu
 
@@ -159,7 +159,7 @@ If there are replicates in the dataset, users can choose to perform pseudobulk D
 - Double-clicking the same node will hide the connecting edge colors.
 - Right-clicking a node will show five function options: show or hide one or all node labels, show all gene associated pathways, or GO terms.
 - Right-clicking nodes can show the gene IDs of interest (See figure 8)
-- A floating group inspector in the corner provides quick summary of the group with mouse hover and allows users to open the gene detail window.
+- A floating group inspector in the corner provides a quick summary of the group on mouse hover and allows users to open the gene detail window.
 
 <div align="left">
   <img src="./images/scRNAseq_directed_graph_geneInfo.PNG" alt="Right-click functions" width="100%"/>
@@ -167,7 +167,7 @@ If there are replicates in the dataset, users can choose to perform pseudobulk D
 </div>
 
 #### Directional Pattern Plot
-DiVenn 2 contains a directional pattern plot to help users find groups with interesting regulatory patterns. A button in the GUI opens up a window with a pattern plot showing all unique and overlapping groups with numbers of up-, down-regulated genes and discordant genes. When the group consists of multiple overlapping expreiments, the number of discordant patterns grow exponentially. Each group in the plot can be expanded to show the breakdown of gene counts across all pattern combinations. Buttons in each row can be clicked to highlight the group on DiVenn graph (Locate) and open the group details with genes selected (Details), respectively.
+DiVenn 2 contains a directional pattern plot to help users find groups with interesting regulatory patterns. A button in the GUI opens a window with a pattern plot showing all unique and overlapping groups with numbers of up-regulated, down-regulated, and discordant genes. When a group consists of multiple overlapping experiments, the number of discordant patterns grows exponentially. Each group in the plot can be expanded to show the breakdown of gene counts across all pattern combinations. Buttons in each row can be clicked to highlight the group on the DiVenn graph (`Locate`) and open the group details with genes selected (`Details`), respectively.
 
 Similarly, within the Gene detail window for each group, a directional pattern plot is shown with the distribution of DEGs across all possible regulatory patterns within the group. This can help users to select genes with specific regulatory patterns for further analysis, such as GO enrichment analysis and module score calculation.
 
@@ -187,7 +187,7 @@ Similarly, within the Gene detail window for each group, a directional pattern p
 </div>
 
 #### Gene Information
-Access detailed gene information by right-clicking nodes and select `Gene detail` (See figure 11)
+Access detailed gene information by right-clicking nodes and selecting `Gene detail` (See Figure 11).
 
 <div align="left">
   <img src="./images/geneInfo.PNG" alt="Gene Info"  width="100%"/>
@@ -199,7 +199,7 @@ Access detailed gene information by right-clicking nodes and select `Gene detail
 ### Enrichment Analysis
 
 #### KEGG pathway and GO terms
-If users need to check the KEGG pathway or GO terms of a group of genes (for example, regulated genes in group Z versus group D in cell type D, figure 12), they can choose the `Gene group detail` option after right clicking the node in the force-directed graph xor clicking the `Group details` button in the group preview inspector in the bottom-left corner.
+If users need to check the KEGG pathway or GO terms of a group of genes (for example, regulated genes in group Z versus group D in cell type D, Figure 12), they can choose the `Gene group detail` option after right-clicking a node in the force-directed graph or clicking the `Group details` button in the group preview inspector in the bottom-left corner.
 
 <div align="left">
   <img src="./images/scRNAseq_geneDetails.PNG" alt="Gene Pathway" width="100%"/>
@@ -209,17 +209,17 @@ If users need to check the KEGG pathway or GO terms of a group of genes (for exa
 #### GO Enrichment
 To perform GO enrichment of genes of interest in the group, whether all genes or a subset of genes with certain patterns, users can choose the `Gene Ontology (GO)` option and click `Run Enrichment` button. It uses `clusterProfiler` R package to perform GO enrichment.
 
-User also can switch different GO enrichment results, namely Biological Process (BP), Molecular Function (MF), and Cellular Component (CC). In the tab of each GO category, bar chart (figure 13), tree map plot (figure 14), AI interpretation (figure 15) and result table (figure 16) can be viewed.
+Users can also switch between different GO enrichment categories, namely Biological Process (BP), Molecular Function (MF), and Cellular Component (CC). In the tab for each GO category, the bar chart (Figure 13), tree map plot (Figure 14), AI interpretation (Figure 15), and result table (Figure 16) can be viewed.
 
-By default, bar chart shows up to 20 significant terms. The GO terms to show can be adjusted from the result table.
+By default, the bar chart shows up to 20 significant terms. The GO terms to show can be adjusted from the result table.
 <div align="left">
   <img src="./images/GO_barchart_202604.jpg" alt="GO Barplot" width="100%"/>
   <p><em>Figure 13: GO Barplot</em></p>
 </div>
 
-Tree map summaries the GO terms based on GO hierarchy when more than 10 terms are selected.
+The tree map summarizes the GO terms based on the GO hierarchy when more than 10 terms are selected.
 <div align="left">
-  <img src="./images/GO_treemap_202604.jpg" alt="GO treemap" width="100%"/>
+  <img src="./images/GO_tree map_202604.jpg" alt="GO tree map" width="100%"/>
   <p><em>Figure 14: GO tree map</em></p>
 </div>
 
@@ -229,23 +229,23 @@ The enrichment results are sent to Google's Gemma 4 model for interpretation. Us
   <p><em>Figure 15: GO AI interpretation</em></p>
 </div>
 
-Users can select GO terms and update all the above visualization and AI interpretation results. Multiple select with pressing the Shift key is supported.
+Users can select GO terms and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key.
 <div align="left">
   <img src="./images/GO_table_202604.jpg" alt="GO result table" width="100%"/>
   <p><em>Figure 16: GO result table</em></p>
 </div>
 
 #### KEGG Enrichment
-Similar to GO enrichment, user can perform KEGG pathway analysis by selecting the `KEGG Pathway` option and generate the same visualization, AI interpretation, and result table.
+Similar to GO enrichment, users can perform KEGG pathway analysis by selecting the `KEGG Pathway` option and generating the same visualizations, AI interpretation, and result table.
 
 <div align="left">
   <img src="./images/KEGG_bar_202604.jpg" alt="KEGG Barplot"  width="100%"/>
   <p><em>Figure 17: KEGG Barplot</em></p>
 </div>
 
-Tree map summaries KEGG pathways based on KEGG BRITE database when more than 10 pathways are selected.
+The tree map summarizes KEGG pathways based on the KEGG BRITE database when more than 10 pathways are selected.
 <div align="left">
-  <img src="./images/KEGG_treemap_202604.jpg" alt="KEGG treemap" width="100%"/>
+  <img src="./images/KEGG_tree map_202604.jpg" alt="KEGG tree map" width="100%"/>
   <p><em>Figure 18: KEGG tree map</em></p>
 </div>
 
@@ -255,32 +255,32 @@ The enrichment results are sent to Google's Gemma model for interpretation. User
   <p><em>Figure 19: KEGG AI interpretation</em></p>
 </div>
 
-Users can select KEGG pathways and update all the above visualization and AI interpretation results. Multiple select with pressing the Shift key is supported.
+Users can select KEGG pathways and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key.
 <div align="left">
   <img src="./images/KEGG_table_202604.jpg" alt="KEGG result table" width="100%"/>
   <p><em>Figure 20: KEGG result table</em></p>
 </div>
 
 #### GOSlim Enrichment
-To help with the redundancy of GO terms, GOSlim subsets from PANTHER v19 is also provided. Users can perform GOSlim enrichment analysis by selecting the `GOSlim` option. It generates the same visualization, AI interpretation, and result table as GO enrichment.
+To help reduce the redundancy of GO terms, GOSlim subsets from PANTHER v19 are also provided. Users can perform GOSlim enrichment analysis by selecting the `GOSlim` option, which generates the same visualizations, AI interpretation, and result table as GO enrichment.
 
 #### g:Profiler Enrichment
-A few other databases for enrichment analysis from g:Profiler are also provided, including Reactome pathway, WikiPathways, and Human Phenotype Ontology (HPO), etc. The availabilities of these databases depend on the species and the analysis is performed through g:Profiler with default parameters except using FDR correction. Users can select the desired database and generate the same visualization, AI interpretation, and result table.
+Several other databases for enrichment analysis from g:Profiler are also provided, including Reactome pathways, WikiPathways, and Human Phenotype Ontology (HPO). The availability of these databases depends on the species, and the analysis is performed through g:Profiler using default parameters with FDR correction. Users can select the desired database and generate the same visualizations, AI interpretation, and result table.
 
 
 ---
 
 ### scRNAseq analysis and visualization
-When the input `.h5ad` file of scRNAseq data contains UMAP and t-SNE coordinates stored in standard `X_UMAP` and `X_TSNE` slots, DiVenn can visualize expression of individual genes on the dimension reduction plot (often called feature plot). When right clicking on a gene node in the Divenn graph, there is a `Feature plot` menu option that will open a new page.
+When the input `.h5ad` file of scRNAseq data contains UMAP and t-SNE coordinates stored in standard `X_UMAP` and `X_TSNE` slots, DiVenn can visualize the expression of individual genes on the dimensionality reduction plot (often called a feature plot). When right-clicking on a gene node in the DiVenn graph, a `Feature plot` menu option opens a new page.
 
-Users can color the cells by annotations in the file and search for genes to get feature plots. Cell groups can be hidden by unselecting from the annotation list.
+Users can color the cells by annotations in the file and search for genes to generate feature plots. Cell groups can be hidden by deselecting them from the annotation list.
 
 <div align="left">
   <img src="./images/featurePlot_202604.jpg" alt="Feature plot" width="100%"/>
   <p><em>Figure 21: Feature plot</em></p>
 </div>
 
-From the `Gene group detail` window, users can also navigate the UMAP/t-SNE page by clicking the `UMAP/t-SNE` button. The `addModuleScore` algorithm from the Seurat package is implemented to calculate the module score for this gene group (overlapping between multiple comparisons or unique to a comparison) and use the score to color the dimension reduction plot. Users can also deselect genes from the initial list to recalculate module score. Clicking on the genes in the list will also render the feature plot for the selected gene.
+From the `Gene group detail` window, users can also navigate to the UMAP/t-SNE page by clicking the `UMAP/t-SNE` button. The `addModuleScore` algorithm from the Seurat package is implemented to calculate the module score for this gene group (overlapping between multiple comparisons or unique to a comparison) and uses the score to color the dimensionality reduction plot. Users can also deselect genes from the initial list to recalculate the module score. Clicking on the genes in the list will also render the feature plot for the selected gene.
 
 <div align="left">
   <img src="./images/moduleScorePlot_202612.jpeg" alt="Module score plot" width="100%"/>
@@ -299,11 +299,11 @@ You can export:
 - Gene/group details reports
 - Feature plot and module score plot on UMAP or t-SNE
 
-For scRNAseq data analysis, users can save calculated module scores. The SAVE section in the GUI on the graph page allows users to download the input H5AD file with calculated DEGs (in `/uns`) and module scores (in `/obs`). Other results such as the enrichment result table, AI interpretation, etc. can also be added for download as a zipped file in the GUI for both analysis modes.
+For scRNAseq data analysis, users can save calculated module scores. The SAVE section in the GUI on the graph page allows users to download the input H5AD file with calculated DEGs (in `/uns`) and module scores (in `/obs`). Other results, such as the enrichment result table and AI interpretation, can also be added for download as a zipped file in the GUI for both analysis modes.
 
-#### Save and restore Session
+#### Save and Restore Session
 
-Besides saving analysis results, users can also save the current session with the DiVenn graph layout and aesthetics customization as a file. The session can be restored later to resume the previous analysis from the front page.
+Besides saving analysis results, users can also save the current session, including the DiVenn graph layout and aesthetic customizations, as a file. The session can be restored later from the front page to resume the previous analysis.
 
 ---
 
@@ -318,6 +318,6 @@ Please cite the original DiVenn publication if you use this tool:
 
 ## Contact & Contributions
 
-DiVenn is developed and maintained by the **Research Computing Bioinformatics Team at Boston Children Hospital**.  
+DiVenn is developed and maintained by the **Research Computing Bioinformatics Team at Boston Children's Hospital**.  
 For issues or feature requests, [open an issue](https://github.com/BCH-RC/DiVenn2/issues) or reach out through the homepage.
 
