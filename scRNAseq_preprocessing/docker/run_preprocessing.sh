@@ -2,16 +2,16 @@
 
 # Wrapper script for running either the Python or R preprocessing script
 
-# # Function to show usage
-# show_usage() {
-#     echo "Usage: $0 <h5ad|seurat> [arguments]"
-#     echo "  python  - Run Preprocessing_h5ad.py"
-#     echo "  r       - Run Preprocessing_Seuratobj.r"
-#     echo ""
-#     echo "Example:"
-#     echo "  $0 python --input /data/input.h5ad --condition group --group celltype --output /data/output.csv"
-#     echo "  $0 r --input /data/P235_dim30_r0.5.rds --condition group --group celltype --output /data/p235"
-# }
+show_usage() {
+    echo "Usage: $0 <h5ad|seurat> [arguments]"
+    echo ""
+    echo "  h5ad    Run Python AnnData preprocessing"
+    echo "  seurat  Run R Seurat preprocessing"
+    echo ""
+    echo "Examples:"
+    echo "  $0 h5ad --help"
+    echo "  $0 seurat --help"
+}
 
 # Check if the user provided an argument
 if [[ $# -lt 1 ]]; then
