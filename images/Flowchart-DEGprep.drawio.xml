@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" pages="2">
   <diagram name="Github_ver" id="Rlg876JijRv3pdEv-7rh">
-    <mxGraphModel dx="1174" dy="814" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1414" dy="795" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="ue59SffXbuVytkPUU_Qh-0" />
         <mxCell id="ue59SffXbuVytkPUU_Qh-1" parent="ue59SffXbuVytkPUU_Qh-0" />
@@ -10,7 +10,7 @@
         <mxCell id="ue59SffXbuVytkPUU_Qh-4" parent="ue59SffXbuVytkPUU_Qh-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef4ff;strokeColor=#6d9eeb;strokeWidth=2;arcSize=18;" value="" vertex="1">
           <mxGeometry height="350" width="420" x="588" y="320" as="geometry" />
         </mxCell>
-        <mxCell id="ue59SffXbuVytkPUU_Qh-5" parent="ue59SffXbuVytkPUU_Qh-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6d9eeb;strokeWidth=1.5;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" value="Docker pipeline for DEG analysis&lt;br&gt;(&lt;span style=&quot;font-size: 20px;&quot;&gt;customized&lt;/span&gt;&amp;nbsp;parameters)" vertex="1">
+        <mxCell id="ue59SffXbuVytkPUU_Qh-5" parent="ue59SffXbuVytkPUU_Qh-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6d9eeb;strokeWidth=1.5;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" value="Docker pipeline for DEG analysis&lt;br&gt;(&lt;font&gt;customized&lt;/font&gt;&amp;nbsp;parameters)" vertex="1">
           <mxGeometry height="55" width="305" x="635" y="353" as="geometry" />
         </mxCell>
         <mxCell id="ue59SffXbuVytkPUU_Qh-6" parent="ue59SffXbuVytkPUU_Qh-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c9daf8;strokeColor=#666666;strokeWidth=2;fontSize=18;align=center;verticalAlign=middle;arcSize=14;" value="Install Docker &amp;amp; Download pipeline from Docker Hub" vertex="1">

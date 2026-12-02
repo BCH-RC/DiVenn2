@@ -16,7 +16,7 @@
 </div>
 
 <div align="left">
-  <img src="./images/homepage_202604.jpg" alt="DiVenn 2 Web Interface" width="100%"/>
+  <img src="./images/homepage_202612.jpg" alt="DiVenn 2 Web Interface" width="100%"/>
   <p><em>Figure 1: DiVenn 2 home page interface. Classic analysis mode and a new scRNAseq analysis mode can be selected.</em></p>
 </div>
 
@@ -67,8 +67,10 @@ DiVenn 2 is freely available at <https://divenn.tch.harvard.edu/v2>.
 
 ### Input & Data Preparation
 
+👉 [Sample Files](https://divenn.tch.harvard.edu/v2/data.php)
+
 #### Classic Analysis
-DiVenn 2 accepts two input formats for classic analysis: 
+Classic analysis shares the same functionalities as the original DiVenn and is designed for results from bulk RNA-seq and other analyses. DiVenn 2 accepts two input formats for classic analysis: 
 
 - **Two-column tab-delimited files**: 
   - First column: Gene IDs
@@ -79,7 +81,6 @@ from differentially expressed (DE) genes. Users can select the cut-off value of 
 To simplify this gene regulation value, we require users to use “1” to represent up-regulated genes and “2” to represent down-regulated genes based 
 on their own cut-off value of fold change. Additional columns can be added to include custom annotations, which could be useful for unsupported species.
 
-👉 [Sample Files](https://divenn.tch.harvard.edu/v2/data.php)
 
 ##### Interface Instructions
 1. Select the `Classic Analysis` tab on the DiVenn homepage.  
@@ -113,7 +114,7 @@ An annotated `.h5ad` (H5 AnnData) file of single-cell data is accepted as the in
 1. Select the `scRNAseq Analysis` tab.
 2. Choose your species.
 3. Choose the ID type.
-4. Click the `H5AD` button to go to a separate page.
+4. Click the `Load File` button to go to a separate page.
 
 <div align="left">
   <img src="./images/scRNAseq_loadData_202607.jpg" alt="scRNA data input" width="100%"/>
@@ -130,7 +131,7 @@ In the new page, users can load a `.h5ad` file. DiVenn will detect whether the f
 If no DEG results are found, users can select annotations from the file to calculate DEGs on the fly. Users should first choose the annotation of comparison conditions (e.g., disease and control) and then the cell subsets to compare in (e.g., cell types). The selected annotations will be used in the next step to select the comparisons, for example, condition 1 vs. condition 2 in selected cell subsets, respectively. Multiple selection is supported by pressing the Shift key. More pairs of conditions can be added by clicking `Add Condition`. After clicking `Calculate DEG`, the significant DEG lists will be shown similarly to the precomputed results.
 
 <div align="left">
-  <img src="./images/scRNAseq_select_conditions_202604.jpg" alt="scRNA comparison selection" width="100%"/>
+  <img src="./images/scRNAseq_select_conditions_202612.jpg" alt="scRNA comparison selection" width="100%"/>
   <p><em>Figure 6: Interface to select DEG comparisons</em></p>
 </div>
 
@@ -167,9 +168,9 @@ If there are replicates in the dataset, users can choose to perform pseudobulk D
 </div>
 
 #### Directional Pattern Plot
-DiVenn 2 contains a directional pattern plot to help users find groups with interesting regulatory patterns. A button in the GUI opens a window with a pattern plot showing all unique and overlapping groups with numbers of up-regulated, down-regulated, and discordant genes. When a group consists of multiple overlapping experiments, the number of discordant patterns grows exponentially. Each group in the plot can be expanded to show the breakdown of gene counts across all pattern combinations. Buttons in each row can be clicked to highlight the group on the DiVenn graph (`Locate`) and open the group details with genes selected (`Details`), respectively.
+DiVenn 2 contains a directional pattern plot to help users find groups with interesting regulatory patterns. The `Directional Pattern Plot` button in the GUI opens a window with a pattern plot showing all unique and overlapping groups with numbers of up-regulated, down-regulated, and discordant genes. When a group consists of multiple overlapping experiments, the number of discordant patterns grows exponentially. Each group in the plot can be expanded to show the breakdown of gene counts across all pattern combinations. Buttons in each row can be clicked to highlight the group on the DiVenn graph (`Locate`) and open the group details with genes selected (`Details`), respectively.
 
-Similarly, within the Gene detail window for each group, a directional pattern plot is shown with the distribution of DEGs across all possible regulatory patterns within the group. This can help users to select genes with specific regulatory patterns for further analysis, such as GO enrichment analysis and module score calculation.
+Similarly, within the `Gene group details` window for each group, a directional pattern plot is shown with the distribution of DEGs across all possible regulatory patterns within the group. This can help users to select genes with specific regulatory patterns for further analysis, such as GO enrichment analysis and module score calculation.
 
 <div align="left">
   <img src="./images/scRNAseq_directional_pattern_plot.PNG" alt="Directional Pattern Plot" width="100%"/>
@@ -318,6 +319,6 @@ Please cite the original DiVenn publication if you use this tool:
 
 ## Contact & Contributions
 
-DiVenn is developed and maintained by the **Research Computing Bioinformatics Team at Boston Children's Hospital**.  
+DiVenn is developed and maintained by the **Research Informatics Bioinformatics Team at Boston Children's Hospital**.  
 For issues or feature requests, [open an issue](https://github.com/BCH-RC/DiVenn2/issues) or reach out through the homepage.
 
