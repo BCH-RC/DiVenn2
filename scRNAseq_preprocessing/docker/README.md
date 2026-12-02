@@ -70,7 +70,7 @@ Both workflows require an annotated object with:
 
 The `.h5ad` workflow supports two DEG analysis modes controlled by `--deg_mode`:
 
-- **`single_cell` (default):** Uses `scanpy.tl.rank_genes_groups`. It requires at least 3 cells per condition within a cell group (comparisons with fewer cells are skipped) and uses `adata.raw.X` when usable; otherwise it uses `adata.X` (typically normalized/log-transformed expression).
+- **`single_cell` (default):** Uses `scanpy.tl.rank_genes_groups`. It requires at least 3 cells per condition within a cell group (comparisons with fewer cells are skipped) and uses `adata.raw.X` if `adata.raw` exists; otherwise it uses `adata.X`. The selected matrix must contain log-normalized expression. The Python script does not validate normalization or automatically normalize raw counts.
 - **`pseudobulk`:** Sums raw integer UMI counts by biological sample (`--sample_col`) within each cell group (`-g`) and runs `PyDESeq2` (`DeseqDataSet` and `DeseqStats` with default parameters and `~condition` design). It requires an unnormalized integer count matrix (`--counts_layer`, default `counts`, or `X`/`raw`), at least `--min_cells_per_sample` cells per sample/cell-type (default `3`), and at least `--min_replicates` biological samples per condition (default `2`). Single-cell expression fraction filters (`-r`, `-p`) are not applied in `pseudobulk` mode.
 
 The Seurat (`.rds`) workflow supports the same two modes through `--deg_mode`:
@@ -272,7 +272,7 @@ singularity run -B ../DiVenn2/scRNAseq_preprocessing/TestData:/data \
 | `-a, --gene_filter_ignore_case` | Both | Ignore case when applying the gene-list filter. |
 | `-p, --maxpct_thd` | `.h5ad` only | Maximum out-group expression fraction used by Scanpy filtering. Default: `0.5`. |
 | `-t, --correction_method` | `.h5ad` only | Scanpy p-value correction method: `benjamini-hochberg` or `bonferroni`. Default: `benjamini-hochberg`. |
-| `-s, --write_csv` | Both | CSV behavior differs by script. In the `.h5ad` workflow, passing `-s` disables CSV writing. In the Seurat workflow, pass `-s` to write the CSV; it is not written by default. |
+| `-s, --write_csv` | Both | Write the five-column DEG CSV. Disabled by default in both workflows. |
 | `--deg_mode` | Both | DEG analysis mode: `single_cell` (Scanpy / Seurat `FindMarkers`) or `pseudobulk` (`PyDESeq2` / Seurat `AggregateExpression` + `FindMarkers(test.use = "DESeq2")`). Default: `single_cell`. |
 | `--sample_col` | Both | Metadata column containing unique biological sample/replicate IDs. **Required** when `--deg_mode pseudobulk`. |
 | `--counts_layer` | Both | Source of raw integer UMI counts for `pseudobulk` mode. `.h5ad`: `counts` layer name, `X`, or `raw`. Seurat: a layer of the `--assay` assay. Default: `counts`. |
