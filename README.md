@@ -11,7 +11,7 @@
 ---
 
 <div align="center">
-  <img src="./images/DiVenn2_Flowchart_202607.jpg" alt="DiVenn 2 Flow chart" width="600px"/>
+  <img src="./images/DiVenn2_Flowchart_202612.jpg" alt="DiVenn 2 Flow chart" width="600px"/>
   <p><em>DiVenn 2 Flow chart</em></p>
 </div>
 
