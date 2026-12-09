@@ -200,7 +200,7 @@ Access detailed gene information by right-clicking nodes and selecting `Gene det
 ### Enrichment Analysis
 
 #### KEGG pathway and GO terms
-If users need to check the KEGG pathway or GO terms of a group of genes (for example, regulated genes in group Z versus group D in cell type D, Figure 12), they can choose the `Gene group detail` option after right-clicking a node in the force-directed graph or clicking the `Group details` button in the group preview inspector in the bottom-left corner.
+If users need to check the KEGG pathway or GO terms of a group of genes (for example, shared genes between monocytes and erythrocytes comparing disease group versus healthy group, Figure 12), they can choose the `Gene group detail` option after right-clicking a node in the force-directed graph or clicking the `Group details` button in the group preview inspector in the bottom-left corner. The gene annotation table allows users to search with each column such as gene ID, description, GO terms, or KEGG pathways by clicking on the filter icon in the header.
 
 <div align="left">
   <img src="./images/scRNAseq_geneDetails.PNG" alt="Gene Pathway" width="100%"/>
@@ -230,7 +230,7 @@ The enrichment results are sent to Google's Gemma 4 model for interpretation. Us
   <p><em>Figure 15: GO AI interpretation</em></p>
 </div>
 
-Users can select GO terms and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key.
+Users can select GO terms and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key. The result table also allows users to search within each column and export the table for download.
 <div align="left">
   <img src="./images/GO_table_202607.jpg" alt="GO result table" width="100%"/>
   <p><em>Figure 16: GO result table</em></p>
@@ -256,7 +256,7 @@ The enrichment results are sent to Google's Gemma model for interpretation. User
   <p><em>Figure 19: KEGG AI interpretation</em></p>
 </div>
 
-Users can select KEGG pathways and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key.
+Users can select KEGG pathways and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key. The result table also allows users to search within each column and export the table for download.
 <div align="left">
   <img src="./images/KEGG_table_202607.jpg" alt="KEGG result table" width="100%"/>
   <p><em>Figure 20: KEGG result table</em></p>
