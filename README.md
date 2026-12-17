@@ -139,7 +139,7 @@ If there are replicates in the dataset, users can choose to perform pseudobulk D
 
 
 <div align="left">
-  <img src="./images/scRNAseq_directed_graph.PNG" alt="scRNA Force Directed Graph" height="50%" width="100%"/>
+  <img src="./images/scRNAseq_directed_graph.jpg" alt="scRNA Force Directed Graph" height="50%" width="100%"/>
   <p><em>Figure 7: scRNA Force Directed Graph</em></p>
 </div>
 
@@ -155,16 +155,21 @@ If there are replicates in the dataset, users can choose to perform pseudobulk D
 ### Visualization & Interaction
 
 #### Force-Directed Graph
-- Scrolling with the mouse wheel on the graph will zoom into/out of the graph.
-- Left-clicking will highlight edges (expression patterns). 
-- Double-clicking the same node will hide the connecting edge colors.
-- Right-clicking a node will show five function options: show or hide one or all node labels, show all gene associated pathways, or GO terms.
-- Right-clicking nodes can show the gene IDs of interest (See figure 8)
+- Scrolling with the mouse wheel zooms in and out of the graph.
+- Left-clicking highlights edges (expression patterns).
+- Double-clicking the same node hides the connecting edge colors.
+- Right-clicking a node displays a context menu with additional functions, such as opening the gene or group detail window, showing or hiding node labels, and viewing feature plots for scRNA-seq data (Figure 8).
 - A floating group inspector in the corner provides a quick summary of the group on mouse hover and allows users to open the gene detail window.
+- Left-clicking a gene node highlights the gene group along with its corresponding input experimental condition nodes. Users can use `Shift+click` to add multiple groups to the selection. The group details window can display the union of the selected groups for downstream analyses, such as the GO and pathway enrichment analyses discussed below (Figure 9).
 
 <div align="left">
-  <img src="./images/scRNAseq_directed_graph_geneInfo.PNG" alt="Right-click functions" width="100%"/>
-  <p><em>Figure 8: Right-click functions</em></p>
+  <img src="./images/scRNAseq_directed_graph_geneInfo.jpg" alt="Right-click functions" width="100%"/>
+  <p><em>Figure 8: Right-click context menu</em></p>
+</div>
+
+<div align="left">
+  <img src="./images/scRNAseq_directed_graph_multi_groups.jpg" alt="Multiple group selection" width="100%"/>
+  <p><em>Figure 9: Multiple group selection on DiVenn graph</em></p>
 </div>
 
 #### Directional Pattern Plot
@@ -173,26 +178,26 @@ DiVenn 2 contains a directional pattern plot to help users find groups with inte
 Similarly, within the `Gene group details` window for each group, a directional pattern plot is shown with the distribution of DEGs across all possible regulatory patterns within the group. This can help users to select genes with specific regulatory patterns for further analysis, such as GO enrichment analysis and module score calculation.
 
 <div align="left">
-  <img src="./images/scRNAseq_directional_pattern_plot.PNG" alt="Directional Pattern Plot" width="100%"/>
-  <p><em>Figure 9: Directional Pattern Plot</em></p>
+  <img src="./images/scRNAseq_directional_pattern_plot.PNG" alt="Directional Pattern Plot" width="100%" height="60%"/>
+  <p><em>Figure 10: Directional Pattern Plot</em></p>
 </div>
 
 #### Customization
-- Adjust font size, color, and node shape (See figure 10)
+- Adjust font size, color, and node shape (See figure 11)
 - Summarize groups and collapse nodes
 - Filter by condition, GO term, or pathway
 
 <div align="left">
   <img src="./images/shape_font_size3.PNG" alt="Customize Appearance" width="100%"/>
-  <p><em>Figure 10: Customize Appearance</em></p>
+  <p><em>Figure 11: Customize Appearance</em></p>
 </div>
 
 #### Gene Information
-Access detailed gene information by right-clicking nodes and selecting `Gene detail` (See Figure 11).
+Access detailed gene information by right-clicking nodes and selecting `Gene detail` (See Figure 12).
 
 <div align="left">
   <img src="./images/geneInfo.jpg" alt="Gene Info"  width="100%"/>
-  <p><em>Figure 11: Gene Info</em></p>
+  <p><em>Figure 12: Gene Info</em></p>
 </div>
 
 ---
@@ -200,40 +205,40 @@ Access detailed gene information by right-clicking nodes and selecting `Gene det
 ### Enrichment Analysis
 
 #### KEGG pathway and GO terms
-If users need to check the KEGG pathway or GO terms of a group of genes (for example, shared genes between monocytes and erythrocytes comparing disease group versus healthy group, Figure 12), they can choose the `Gene group detail` option after right-clicking a node in the force-directed graph or clicking the `Group details` button in the group preview inspector in the bottom-left corner. The gene annotation table allows users to search with each column such as gene ID, description, GO terms, or KEGG pathways by clicking on the filter icon in the header.
+If users need to check the KEGG pathway or GO terms of a group of genes (for example, shared genes between monocytes and erythrocytes comparing disease group versus healthy group, Figure 13), they can choose the `Gene group detail` option after right-clicking a node in the force-directed graph or clicking the `Group details` button in the group preview inspector in the bottom-left corner. The gene annotation table allows users to search with each column such as gene ID, description, GO terms, or KEGG pathways by clicking on the filter icon in the header.
 
 <div align="left">
   <img src="./images/scRNAseq_geneDetails.PNG" alt="Gene Pathway" width="100%"/>
-  <p><em>Figure 12: Genes in a group with KEGG and GO annotations</em></p>
+  <p><em>Figure 13: Genes in a group with KEGG and GO annotations</em></p>
 </div>
 
 #### GO Enrichment
 To perform GO enrichment of genes of interest in the group, whether all genes or a subset of genes with certain patterns, users can choose the `Gene Ontology (GO)` option and click `Run Enrichment` button. It uses `clusterProfiler` R package to perform GO enrichment.
 
-Users can also switch between different GO enrichment categories, namely Biological Process (BP), Molecular Function (MF), and Cellular Component (CC). In the tab for each GO category, the bar chart (Figure 13), tree map plot (Figure 14), AI interpretation (Figure 15), and result table (Figure 16) can be viewed.
+Users can also switch between different GO enrichment categories, namely Biological Process (BP), Molecular Function (MF), and Cellular Component (CC). In the tab for each GO category, the bar chart (Figure 14), tree map plot (Figure 15), AI interpretation (Figure 16), and result table (Figure 17) can be viewed.
 
 By default, the bar chart shows up to 20 significant terms. The GO terms to show can be adjusted from the result table.
 <div align="left">
   <img src="./images/GO_barchart_202604.jpg" alt="GO Barplot" width="100%"/>
-  <p><em>Figure 13: GO Barplot</em></p>
+  <p><em>Figure 14: GO Barplot</em></p>
 </div>
 
 The tree map summarizes the GO terms based on the GO hierarchy when more than 10 terms are selected.
 <div align="left">
-  <img src="./images/GO_treemap_202604.jpg" alt="GO tree map" width="100%"/>
-  <p><em>Figure 14: GO tree map</em></p>
+  <img src="./images/GO_treemap_202604.jpg" alt="GO tree map" width="100%" height="60%"/>
+  <p><em>Figure 15: GO tree map</em></p>
 </div>
 
 The enrichment results are sent to Google's Gemma 4 model for interpretation. Users can add experimental background to help improve the interpretation.
 <div align="left">
   <img src="./images/GO_AI_202606.jpg" alt="GO AI interpretation" width="100%"/>
-  <p><em>Figure 15: GO AI interpretation</em></p>
+  <p><em>Figure 16: GO AI interpretation</em></p>
 </div>
 
 Users can select GO terms and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key. The result table also allows users to search within each column and export the table for download.
 <div align="left">
   <img src="./images/GO_table_202607.jpg" alt="GO result table" width="100%"/>
-  <p><em>Figure 16: GO result table</em></p>
+  <p><em>Figure 17: GO result table</em></p>
 </div>
 
 #### KEGG Enrichment
@@ -241,25 +246,25 @@ Similar to GO enrichment, users can perform KEGG pathway analysis by selecting t
 
 <div align="left">
   <img src="./images/KEGG_bar_202604.jpg" alt="KEGG Barplot"  width="100%"/>
-  <p><em>Figure 17: KEGG Barplot</em></p>
+  <p><em>Figure 18: KEGG Barplot</em></p>
 </div>
 
 The tree map summarizes KEGG pathways based on the KEGG BRITE database when more than 10 pathways are selected.
 <div align="left">
-  <img src="./images/KEGG_treemap_202604.jpg" alt="KEGG tree map" width="100%"/>
-  <p><em>Figure 18: KEGG tree map</em></p>
+  <img src="./images/KEGG_treemap_202604.jpg" alt="KEGG tree map" width="100%" height="60%"/>
+  <p><em>Figure 19: KEGG tree map</em></p>
 </div>
 
 The enrichment results are sent to Google's Gemma model for interpretation. Users can add experimental background to help improve the interpretation.
 <div align="left">
   <img src="./images/KEGG_AI_202606.jpg" alt="KEGG AI interpretation" width="100%"/>
-  <p><em>Figure 19: KEGG AI interpretation</em></p>
+  <p><em>Figure 20: KEGG AI interpretation</em></p>
 </div>
 
 Users can select KEGG pathways and update all the above visualization and AI interpretation results. Multiple selection is supported by pressing the Shift key. The result table also allows users to search within each column and export the table for download.
 <div align="left">
   <img src="./images/KEGG_table_202607.jpg" alt="KEGG result table" width="100%"/>
-  <p><em>Figure 20: KEGG result table</em></p>
+  <p><em>Figure 21: KEGG result table</em></p>
 </div>
 
 #### GOSlim Enrichment
@@ -278,14 +283,14 @@ Users can color the cells by annotations in the file and search for genes to gen
 
 <div align="left">
   <img src="./images/featurePlot_202606.jpg" alt="Feature plot" width="100%"/>
-  <p><em>Figure 21: Feature plot</em></p>
+  <p><em>Figure 22: Feature plot</em></p>
 </div>
 
 From the `Gene group detail` window, users can also navigate to the UMAP/t-SNE page by clicking the `UMAP/t-SNE` button. The `addModuleScore` algorithm from the Seurat package is implemented to calculate the module score for this gene group (overlapping between multiple comparisons or unique to a comparison) and uses the score to color the dimensionality reduction plot. Users can also deselect genes from the initial list to recalculate the module score. Clicking on the genes in the list will also render the feature plot for the selected gene.
 
 <div align="left">
-  <img src="./images/moduleScorePlot_202612.jpeg" alt="Module score plot" width="100%"/>
-  <p><em>Figure 22: UMAP plot colored by module score</em></p>
+  <img src="./images/moduleScorePlot_202612.jpeg" alt="Module score plot" width="100%" height="60%"/>
+  <p><em>Figure 23: UMAP plot colored by module score</em></p>
 </div>
 
 ---
